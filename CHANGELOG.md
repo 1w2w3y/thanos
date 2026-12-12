@@ -8,6 +8,17 @@ NOTE: As semantic versioning states all 0.y.z releases can contain breaking chan
 
 We use *breaking :warning:* to mark changes that are not backward compatible (relates only to v0.y.z releases.)
 
+## v0.42.5-p1 - 2026 12 12
+
+Security patch release based on v0.42.5. It fixes the Go vulnerabilities reported for v0.42.5 and adds no new features.
+
+### Changed
+
+- Build with Go 1.27.5 (`toolchain go1.27.5` in go.mod, CI, Dockerfiles and promu). The minimum Go version in go.mod stays at 1.26.10.
+- Bump `github.com/prometheus/prometheus` to `v0.316.1-0.20261113154748-fcc1ad519edf`, with `github.com/thanos-io/promql-engine` and `github.com/prometheus-community/prom-label-proxy` at the versions upstream main uses. Experimental PromQL functions and extended (x-)functions are now set per parser instead of through global Prometheus parser state; flags keep their behavior.
+- Bump `golang.org/x/net` to v0.64.0, `google.golang.org/grpc` to v1.84.0, `golang.org/x/crypto` to v0.60.0, `golang.org/x/text` to v0.44.0, `github.com/klauspost/compress` to v1.20.3, `go.opentelemetry.io/otel` (with `sdk`, `trace` and `bridge/opentracing`) to v1.47.0, `github.com/go-openapi/swag` to v0.29.2 and `github.com/go-jose/go-jose/v4` to v4.1.9. `go.mongodb.org/mongo-driver` is no longer a dependency.
+- Update the busybox base image SHAs; the SHAs pinned in v0.42.5 are no longer available on quay.io.
+
 ## [v0.42.4](https://github.com/thanos-io/thanos/tree/release-0.42) - 2026 07 30
 
 Had to do another version release due to broken base image SHAs. No changes.

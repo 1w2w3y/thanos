@@ -198,7 +198,7 @@ func TestRoundTripRetryMiddleware(t *testing.T) {
 						Limits:                 defaultLimits,
 						SplitQueriesByInterval: day,
 					},
-				}, nil, log.NewNopLogger(),
+				}, nil, log.NewNopLogger(), parser.NewParser(parser.Options{}),
 			)
 			testutil.Ok(t, err)
 
@@ -371,7 +371,7 @@ func TestRoundTripSplitIntervalMiddleware(t *testing.T) {
 						Limits:                 defaultLimits,
 						SplitQueriesByInterval: tc.splitInterval,
 					},
-				}, nil, log.NewNopLogger(),
+				}, nil, log.NewNopLogger(), parser.NewParser(parser.Options{}),
 			)
 			testutil.Ok(t, err)
 
@@ -470,7 +470,7 @@ func TestRoundTripQueryRangeCacheMiddleware(t *testing.T) {
 				ResultsCacheConfig:     cacheConf,
 				SplitQueriesByInterval: day,
 			},
-		}, nil, log.NewNopLogger(),
+		}, nil, log.NewNopLogger(), parser.NewParser(parser.Options{}),
 	)
 	testutil.Ok(t, err)
 
@@ -574,7 +574,7 @@ func testRoundTripQueryCacheWithShardingMiddleware(t *testing.T) {
 				SplitQueriesByInterval: day,
 			},
 			CortexHandlerConfig: &transport.HandlerConfig{},
-		}, nil, log.NewNopLogger(),
+		}, nil, log.NewNopLogger(), parser.NewParser(parser.Options{}),
 	)
 	testutil.Ok(t, err)
 
@@ -711,7 +711,7 @@ func TestRoundTripLabelsCacheMiddleware(t *testing.T) {
 				SplitQueriesByInterval: day,
 			},
 			CortexHandlerConfig: &transport.HandlerConfig{},
-		}, nil, log.NewNopLogger(),
+		}, nil, log.NewNopLogger(), parser.NewParser(parser.Options{}),
 	)
 	testutil.Ok(t, err)
 
@@ -825,7 +825,7 @@ func TestRoundTripSeriesCacheMiddleware(t *testing.T) {
 				ResultsCacheConfig:     cacheConf,
 				SplitQueriesByInterval: day,
 			},
-		}, nil, log.NewNopLogger(),
+		}, nil, log.NewNopLogger(), parser.NewParser(parser.Options{}),
 	)
 	testutil.Ok(t, err)
 
